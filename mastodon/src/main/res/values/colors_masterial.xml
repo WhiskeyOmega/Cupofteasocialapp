@@ -168,8 +168,8 @@
 	<color name="masterialLight_colorOnLimeContainer_highContrast">#FFFFFF</color>
 
 	<!-- dark -->
-	<color name="masterialDark_primary">#B2CBEB</color>
-	<color name="masterialDark_onPrimary">#003570</color>
+	<color name="masterialDark_primary">#C7BFFF</color>
+	<color name="masterialDark_onPrimary">#2B009E</color>
 	<color name="masterialDark_primaryContainer">#005BB5</color>
 	<color name="masterialDark_onPrimaryContainer">#F3F8FF</color>
 	<color name="masterialDark_secondary">#B2CBEB</color>
@@ -215,8 +215,8 @@
 	<color name="masterialDark_surfaceContainer">#19202A</color>
 	<color name="masterialDark_surfaceContainerHigh">#242B34</color>
 	<color name="masterialDark_surfaceContainerHighest">#2E3640</color>
-	<color name="masterialDark_primary_mediumContrast">#B8CFED</color>
-	<color name="masterialDark_onPrimary_mediumContrast">#00193B</color>
+	<color name="masterialDark_primary_mediumContrast">#CCC4FF</color>
+	<color name="masterialDark_onPrimary_mediumContrast">#130056</color>
 	<color name="masterialDark_primaryContainer_mediumContrast">#6798D8</color>
 	<color name="masterialDark_onPrimaryContainer_mediumContrast">#000000</color>
 	<color name="masterialDark_secondary_mediumContrast">#B8CFED</color>
@@ -262,7 +262,7 @@
 	<color name="masterialDark_surfaceContainer_mediumContrast">#19202A</color>
 	<color name="masterialDark_surfaceContainerHigh_mediumContrast">#242B34</color>
 	<color name="masterialDark_surfaceContainerHighest_mediumContrast">#2E3640</color>
-	<color name="masterialDark_primary_highContrast">#F8FBFF</color>
+	<color name="masterialDark_primary_highContrast">#FEF9FF</color>
 	<color name="masterialDark_onPrimary_highContrast">#000000</color>
 	<color name="masterialDark_primaryContainer_highContrast">#B8CFED</color>
 	<color name="masterialDark_onPrimaryContainer_highContrast">#000000</color>

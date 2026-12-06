@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<color name="primary_700">#431cbb</color>
+	<color name="primary_700">#064890</color>
+	<!-- Link colour for the fixed Cupoftea light palettes. The accent there is the brand navy #001839,
+	     which is too close to body text for links; these brighter navies keep links distinct. -->
+	<color name="cupoftea_link_light">#004E9D</color>
+	<color name="cupoftea_link_light_mediumContrast">#004084</color>
+	<color name="cupoftea_link_light_highContrast">#00346C</color>
 
 	<color name="navigation_bar_bg_light">#282C37</color>
 	<color name="highlight_over_dark">#30FFFFFF</color>

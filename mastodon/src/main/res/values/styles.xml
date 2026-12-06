@@ -86,7 +86,7 @@
 
 		<item name="android:textColor">?colorM3OnSurface</item>
 		<item name="emptyStateElephantArt">@drawable/empty_state_elephant_light</item>
-		<item name="colorBrand">#5638CC</item>
+		<item name="colorBrand">#225BA2</item>
 		<item name="colorWarningSoft">#FEF3C6</item>
 		<item name="colorWarningSoftest">#FFFBEB</item>
 		<item name="colorSuccessSoftest">#F0FDF4</item>
@@ -178,7 +178,7 @@
 
 		<item name="android:textColor">?colorM3OnSurface</item>
 		<item name="emptyStateElephantArt">@drawable/empty_state_elephant_dark</item>
-		<item name="colorBrand">#5638CC</item>
+		<item name="colorBrand">#225BA2</item>
 		<item name="colorWarningSoft">#7B3306</item>
 		<item name="colorWarningSoftest">#461901</item>
 		<item name="colorSuccessSoftest">#032E15</item>
@@ -233,6 +233,7 @@
 	</style>
 
 	<style name="Theme.Cupoftea.Light.Masterial">
+		<item name="android:textColorLink">@color/cupoftea_link_light</item>
 		<item name="colorM3Primary">@color/masterialLight_primary</item>
 		<item name="colorM3OnPrimary">@color/masterialLight_onPrimary</item>
 		<item name="colorM3PrimaryContainer">@color/masterialLight_primaryContainer</item>
@@ -295,6 +296,7 @@
 	</style>
 
 	<style name="Theme.Cupoftea.Light.MediumContrast.Masterial">
+		<item name="android:textColorLink">@color/cupoftea_link_light_mediumContrast</item>
 		<item name="colorM3Primary">@color/masterialLight_primary_mediumContrast</item>
 		<item name="colorM3OnPrimary">@color/masterialLight_onPrimary_mediumContrast</item>
 		<item name="colorM3PrimaryContainer">@color/masterialLight_primaryContainer_mediumContrast</item>
@@ -357,6 +359,7 @@
 	</style>
 
 	<style name="Theme.Cupoftea.Light.HighContrast.Masterial">
+		<item name="android:textColorLink">@color/cupoftea_link_light_highContrast</item>
 		<item name="colorM3Primary">@color/masterialLight_primary_highContrast</item>
 		<item name="colorM3OnPrimary">@color/masterialLight_onPrimary_highContrast</item>
 		<item name="colorM3PrimaryContainer">@color/masterialLight_primaryContainer_highContrast</item>
@@ -419,7 +422,7 @@
 	</style>
 
 	<style name="Theme.Cupoftea.Dark.SplashFragment">
-		<item name="colorM3Primary">#563ACC</item>
+		<item name="colorM3Primary">#001839</item>
 		<item name="colorM3OnPrimary">#FFF</item>
 		<item name="colorM3Outline">#FFF</item>
 		<item name="colorM3OnSurface">#FFF</item>

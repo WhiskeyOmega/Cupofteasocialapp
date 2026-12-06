@@ -30,6 +30,7 @@ public class CupofteaApp extends Application{
 		NetworkUtils.setUserAgent("CupofteaAndroid/"+BuildConfig.VERSION_NAME);
 		UiUtils.updateLocalizedDateFormatters(context);
 
+		PushSubscriptionManager.registerRuntimeReceiver(context);
 		PushSubscriptionManager.tryRegisterFCM();
 		GlobalUserPreferences.load();
 		if(BuildConfig.DEBUG){

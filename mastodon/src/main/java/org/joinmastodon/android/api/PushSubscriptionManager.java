@@ -2,10 +2,15 @@ package org.joinmastodon.android.api;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
@@ -60,6 +65,8 @@ public class PushSubscriptionManager{
 
 	private static final String TAG="PushSubscriptionManager";
 	private static final long TOKEN_REFRESH_INTERVAL=30*24*60*60*1000L;
+	private static final long REGISTRATION_REPLY_TIMEOUT=30_000L;
+	private static boolean runtimeReceiverRegistered;
 
 	private String accountID;
 	private PrivateKey privateKey;
@@ -133,9 +140,42 @@ public class PushSubscriptionManager{
 		intent.putExtra("scope", "GCM");
 		intent.putExtra("kid", "|ID|"+accountID+"|");
 		try{
-			CupofteaApp.context.startService(intent);
+			ComponentName service=CupofteaApp.context.startService(intent);
+			if(service==null){
+				Log.w(TAG, "["+accountID+"] Google Play services push registration service not found; push notifications are unavailable on this device");
+				registering=false;
+				return;
+			}
+			Log.i(TAG, "["+accountID+"] Push token request accepted by "+service.flattenToShortString());
+			final String requestedAccountID=accountID;
+			new Handler(Looper.getMainLooper()).postDelayed(()->{
+				AccountSession s=AccountSessionManager.getInstance().tryGetAccount(requestedAccountID);
+				if(s!=null && registering && s.pushTokenLastRefresh<System.currentTimeMillis()-REGISTRATION_REPLY_TIMEOUT){
+					Log.w(TAG, "["+requestedAccountID+"] No push token reply from Google Play services after "+(REGISTRATION_REPLY_TIMEOUT/1000)+"s");
+				}
+			}, REGISTRATION_REPLY_TIMEOUT);
 		}catch(Exception x){
 			Log.w(TAG, "Failed to request push token for account "+accountID, x);
+			registering=false;
+		}
+	}
+
+	/**
+	 * Also listen for the registration reply with a receiver registered at runtime. Some vendors (e.g. Xiaomi)
+	 * block broadcasts to manifest receivers of apps not installed from the Play Store, but not to runtime ones.
+	 */
+	public static void registerRuntimeReceiver(Context context){
+		if(runtimeReceiverRegistered)
+			return;
+		IntentFilter filter=new IntentFilter("com.google.android.c2dm.intent.REGISTRATION");
+		try{
+			if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.TIRAMISU)
+				context.registerReceiver(new RegistrationReceiver(), filter, "com.google.android.c2dm.permission.SEND", null, Context.RECEIVER_EXPORTED);
+			else
+				context.registerReceiver(new RegistrationReceiver(), filter, "com.google.android.c2dm.permission.SEND", null);
+			runtimeReceiverRegistered=true;
+		}catch(Exception x){
+			Log.w(TAG, "Failed to register runtime push registration receiver", x);
 		}
 	}
 
@@ -442,6 +482,9 @@ public class PushSubscriptionManager{
 		@Override
 		public void onReceive(Context context, Intent intent){
 			if("com.google.android.c2dm.intent.REGISTRATION".equals(intent.getAction())){
+				Bundle replyExtras=intent.getExtras();
+				Log.i(TAG, "Push registration reply received, extras: "+(replyExtras==null ? "none" : replyExtras.keySet())
+						+(intent.hasExtra("error") ? ", error: "+intent.getStringExtra("error") : ""));
 				if(intent.hasExtra("registration_id")){
 					if(BuildConfig.DEBUG){
 						Bundle extras=intent.getExtras();
@@ -466,6 +509,10 @@ public class PushSubscriptionManager{
 						session=AccountSessionManager.get(accountID);
 					}catch(IllegalStateException x){
 						Log.w(TAG, x);
+						return;
+					}
+					if(token.equals(session.pushToken) && System.currentTimeMillis()-session.pushTokenLastRefresh<60_000L){
+						Log.d(TAG, "Ignoring duplicate push registration reply for account "+accountID);
 						return;
 					}
 					session.pushToken=token;
